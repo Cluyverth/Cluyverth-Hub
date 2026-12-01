@@ -71,3 +71,11 @@ The site listens on `127.0.0.1:8080` by default. If that port is taken, run `HUB
 ## License
 
 [MIT](LICENSE). The bundled [Space Grotesk font](src/styles/OFL.txt) is licensed under the SIL Open Font License.
+
+## Production script CSP
+
+Run `npm run build` and then `node scripts/csp-theme-hash.mjs` from the repository root. The command prints the quoted SHA-256 source expression for the theme bootstrap in the final `dist/` HTML. Add it alongside `'self'` in `script-src` and regenerate it for each release.
+
+The bootstrap runs in the document head before the first paint. It restores the saved theme, observes early image completion, and captures the navigation transition before the deferred header module runs. The project gallery, journal listing, and article outline are emitted as same-origin JavaScript files, as is the header module.
+
+The Hub loads its scripts, fonts, images, and search index from its own origin. The build also contains embedded SVG images as CSS data URLs.
