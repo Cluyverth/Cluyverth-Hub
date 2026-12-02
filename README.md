@@ -68,11 +68,11 @@ On the VPS, run `docker compose up --build -d` to build and start `cluyverth-hub
 
 The site listens on `127.0.0.1:8080` by default. If that port is taken, run `HUB_PORT=8081 docker compose up -d`. Configure your reverse proxy to serve your domain and handle TLS. If the proxy runs on the host, point it to `127.0.0.1:8080` or the host port you selected. If the proxy runs in Docker, connect it and the site service to a shared network and point it to `hub:8080`, not to `localhost`.
 
-### CI and weekly deployment
+### CI and deployment
 
-GitHub Actions runs Astro checks, tests, and a production build when a pull request targeting `main` is opened or updated. It does not deploy the site. Require the `build` check before merging to `main` if you enable automatic deploys.
+GitHub Actions runs Astro checks, tests, and a production build on pull requests targeting `main`.
 
-The VPS runs `bash scripts/deploy-vps.sh` from the production checkout on a weekly cron schedule. The script fetches `main` over HTTPS, skips commits it has already verified, and uses Docker Compose to deploy updates. It checks the public homepage and RSS feed afterward. Run it manually over the VPN for an immediate deploy. GitHub does not need SSH access to the VPS.
+For weekly deployments, configure cron on the VPS to run `bash scripts/deploy-vps.sh` from the production checkout. The script fetches `main`, skips commits it has already verified, and deploys updates with Docker Compose. It verifies the public homepage and RSS feed after deployment.
 
 ## License
 
