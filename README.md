@@ -68,6 +68,12 @@ On the VPS, run `docker compose up --build -d` to build and start `cluyverth-hub
 
 The site listens on `127.0.0.1:8080` by default. If that port is taken, run `HUB_PORT=8081 docker compose up -d`. Configure your reverse proxy to serve your domain and handle TLS. If the proxy runs on the host, point it to `127.0.0.1:8080` or the host port you selected. If the proxy runs in Docker, connect it and the site service to a shared network and point it to `hub:8080`, not to `localhost`.
 
+### CI and deployment
+
+GitHub Actions runs Astro checks, tests, and a production build on pull requests targeting `main`.
+
+For weekly deployments, configure cron on the VPS to run `bash scripts/deploy-vps.sh` from the production checkout. The script fetches `main`, skips commits it has already verified, and deploys updates with Docker Compose. It verifies the public homepage and RSS feed after deployment.
+
 ## License
 
 [MIT](LICENSE). The bundled [Space Grotesk font](src/styles/OFL.txt) is licensed under the SIL Open Font License.
